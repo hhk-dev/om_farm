@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Shop Handmade Soaps | OM FARM Ahmedabad</title>
+  <meta name="description" content="Shop OM FARM handmade soaps: Ubtan, Neem Tulsi, Sandalwood, Charcoal, Almond and more. Order on WhatsApp.">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Shop Handmade Soaps | OM FARM Ahmedabad">
+  <meta property="og:description" content="Shop OM FARM handmade soaps: Ubtan, Neem Tulsi, Sandalwood, Charcoal, Almond and more. Order on WhatsApp.">
+  <meta property="og:image" content="images/banners/hero-ubtan.webp">
+  <meta name="theme-color" content="#244D2B">
+  <link rel="icon" href="images/logo/om-logo.png" type="image/png">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/responsive.css">
+</head>
+<body>
+  <a class="skip" href="#main" data-i18n="skip">Skip to content</a>
+  <noscript><p class="placeholder">Please turn on JavaScript, or order on WhatsApp: +91 99741 73126</p></noscript>
+  <main id="main">
+    <section class="section wrap">
+      <h1 data-i18n="shopTitle">Shop our soaps</h1>
+      <p class="sub" data-i18n="shopSub">Handmade soaps, 100 g each.</p>
+      <div class="toolbar">
+        <input type="search" id="search" placeholder="Search by name or ingredient" data-i18n-ph="searchPh" aria-label="Search by name or ingredient">
+        <label class="sort"><span data-i18n="sortLabel">Sort</span>
+          <select id="sort">
+            <option value="featured" data-i18n="sortFeatured">Featured</option>
+            <option value="low" data-i18n="sortLow">Price: low to high</option>
+            <option value="high" data-i18n="sortHigh">Price: high to low</option>
+            <option value="name" data-i18n="sortName">Name</option>
+          </select>
+        </label>
+        <button type="button" class="chip" id="best-only" aria-pressed="false" data-i18n="bestOnly">Best sellers</button>
+      </div>
+      <div class="chips">
+        <button type="button" class="chip" data-skin="all" data-i18n="skinAll">All soaps</button>
+        <button type="button" class="chip" data-skin="dry" data-i18n="skinDry">Dry skin</button>
+        <button type="button" class="chip" data-skin="dull" data-i18n="skinDull">Dull or tanned skin</button>
+        <button type="button" class="chip" data-skin="gentle" data-i18n="skinGentle">Gentle everyday care</button>
+        <button type="button" class="chip" data-skin="oily" data-i18n="skinOily">Oily skin</button>
+      </div>
+      <p id="result-count" class="sub" role="status"></p>
+      <div class="grid" id="product-grid"></div>
+      <div id="empty" class="center" hidden>
+        <p data-i18n="noResults">No soap matches your search.</p>
+        <button type="button" class="btn" id="reset" data-i18n="reset">Show all soaps</button>
+      </div>
+    </section>
+
+    <section class="section wrap" id="new-section">
+      <h2 data-i18n="newTitle">New arrivals</h2>
+      <div class="grid" id="new-grid"></div>
+      <p class="placeholder" id="new-ph" data-i18n="newPh">Placeholder: new soaps will appear here.</p>
+    </section>
+  </main>
+  <script src="js/data/products.js"></script>
+  <script src="js/lang/en.js"></script>
+  <script src="js/lang/gu.js"></script>
+  <script src="js/i18n.js"></script>
+  <script src="js/cart.js"></script>
+  <script src="js/layout.js"></script>
+  <script src="js/main.js"></script>
+  <script src="js/shop.js"></script>
+</body>
+</html>

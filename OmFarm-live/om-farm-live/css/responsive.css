@@ -1,0 +1,58 @@
+/* Header has room for full-size controls */
+@media (min-width: 420px) {
+  .header-row { gap: .5rem; width: min(1140px, 100% - 2rem); }
+  .brand { gap: .5rem; }
+  .brand img { width: 48px; height: 48px; }
+  .brand strong { font-size: 1.35rem; }
+  .lang button { min-width: 42px; }
+  .icon-btn { width: 44px; }
+}
+/* Phone landscape and small tablets */
+@media (min-width: 560px) {
+  .grid { grid-template-columns: 1fr 1fr; }
+  .why { grid-template-columns: 1fr 1fr; }
+  .ing-grid { grid-template-columns: repeat(3, 1fr); }
+}
+/* Tablets */
+@media (min-width: 760px) {
+  .brand small { display: block; }
+  .trust { grid-template-columns: repeat(4, 1fr); }
+  .match-grid { grid-template-columns: repeat(4, 1fr); }
+  .hero-grid { grid-template-columns: 1.1fr .9fr; }
+  .best { grid-template-columns: 1fr 1.2fr; gap: 3rem; }
+  .about { grid-template-columns: auto 1fr; gap: 3rem; justify-items: start; align-items: center; }
+  .footer-grid { grid-template-columns: 1.5fr 1fr; }
+}
+/* Laptops and desktops: full menu instead of the menu button */
+@media (min-width: 1000px) {
+  .nav { display: flex; position: static; flex-direction: row; gap: 1.6rem; border: 0; padding: 0; background: none; }
+  .nav.open { flex-direction: row; }
+  #menu-btn { display: none; }
+  .grid { grid-template-columns: repeat(3, 1fr); }
+  .why { grid-template-columns: repeat(4, 1fr); }
+  .ing-grid { grid-template-columns: repeat(4, 1fr); }
+}
+
+/* Shop and product pages */
+@media (min-width: 760px) { .pd { grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr); gap: 3rem; } }
+@media (min-width: 1000px) { .grid.grid-4 { grid-template-columns: repeat(4, 1fr); } }
+
+/* Cart page */
+/* Phone landscape and small tablets */
+@media (min-width: 560px) {
+  .cart-row { grid-template-columns: 96px minmax(0, 1fr) auto; }
+  .cart-end { grid-column: auto; flex-direction: column; align-items: flex-end; }
+}
+@media (min-width: 900px) {
+  .cart-layout { grid-template-columns: minmax(0, 1.7fr) minmax(0, 1fr); }
+  .summary { position: sticky; top: 90px; }
+}
+
+/* About, contact */
+@media (min-width: 560px) { .values { grid-template-columns: 1fr 1fr; } }
+@media (min-width: 760px) {
+  .about-intro { grid-template-columns: minmax(0, 1.2fr) minmax(0, .8fr); }
+  .contact-grid { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
+  .gallery { grid-template-columns: repeat(4, 1fr); }
+}
+@media (min-width: 1000px) { .values { grid-template-columns: repeat(5, 1fr); } }

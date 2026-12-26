@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Checkout | OM FARM</title>
+  <meta name="robots" content="noindex">
+  <meta name="theme-color" content="#244D2B">
+  <link rel="icon" href="images/logo/om-logo.png" type="image/png">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/responsive.css">
+</head>
+<body>
+  <a class="skip" href="#main" data-i18n="skip">Skip to content</a>
+  <noscript><p class="placeholder">Please turn on JavaScript, or order on WhatsApp: +91 99741 73126</p></noscript>
+  <main id="main">
+    <section class="section wrap">
+      <h1 data-i18n="checkoutTitle">Checkout</h1>
+
+      <div id="co-empty" class="center" hidden>
+        <p data-i18n="cartEmpty">Your cart is empty.</p>
+        <a class="btn" href="shop.html" data-i18n="shopNow">Shop Now</a>
+      </div>
+
+      <div id="co-full" class="cart-layout" hidden>
+        <form id="checkout-form" novalidate>
+          <h2 data-i18n="deliveryDetails">Delivery details</h2>
+          <div class="form-row">
+            <label for="name" data-i18n="fName">Full name</label>
+            <input id="name" name="name" type="text" autocomplete="name" maxlength="60">
+            <p class="error" id="name-error"></p>
+          </div>
+          <div class="form-row">
+            <label for="mobile" data-i18n="fMobile">Mobile number</label>
+            <input id="mobile" name="mobile" type="tel" autocomplete="tel" inputmode="tel" maxlength="16">
+            <p class="error" id="mobile-error"></p>
+          </div>
+          <div class="form-row">
+            <label for="address" data-i18n="fAddress">Full delivery address</label>
+            <textarea id="address" name="address" rows="3" autocomplete="street-address" maxlength="250"></textarea>
+            <p class="error" id="address-error"></p>
+          </div>
+          <div class="form-row">
+            <label for="city" data-i18n="fCity">City / village</label>
+            <input id="city" name="city" type="text" autocomplete="address-level2" maxlength="50">
+            <p class="error" id="city-error"></p>
+          </div>
+          <div class="form-row">
+            <label for="state" data-i18n="fState">State</label>
+            <input id="state" name="state" type="text" readonly value="Gujarat">
+            <p class="error" id="state-error"></p>
+          </div>
+          <div class="form-row">
+            <label for="pin" data-i18n="fPin">PIN code</label>
+            <input id="pin" name="pin" type="text" autocomplete="postal-code" inputmode="numeric" maxlength="7">
+            <p class="error" id="pin-error"></p>
+          </div>
+
+          <fieldset>
+            <legend data-i18n="payHow">How will you pay?</legend>
+            <label class="choice"><input type="radio" name="pay" value="upi" checked> <span data-i18n="payUpi">UPI (before dispatch)</span></label>
+            <label class="choice"><input type="radio" name="pay" value="bank"> <span data-i18n="payBank">Bank transfer (before dispatch)</span></label>
+            <label class="choice off"><input type="radio" name="pay" value="online" disabled> <span data-i18n="payOnline">Card / netbanking on this website: not available yet</span></label>
+          </fieldset>
+
+          <p data-i18n="payAfter">Do not pay yet. First send your order; we reply with the total including delivery.</p>
+          <p class="sub" id="sheet-note" data-i18n="sheetNote" hidden>Your order details are also saved in our private order list (Google Sheets).</p>
+          <button type="submit" class="btn" data-i18n="sendOrder">Send order on WhatsApp</button>
+        </form>
+
+        <aside class="summary" aria-labelledby="co-summary">
+          <h2 id="co-summary" data-i18n="summary">Order summary</h2>
+          <ul id="co-items" class="co-items"></ul>
+          <dl>
+            <div><dt data-i18n="delivery">Delivery charge</dt><dd data-i18n="deliveryLater">Confirmed on WhatsApp</dd></div>
+            <div class="total"><dt data-i18n="totalBefore">Total before delivery</dt><dd id="co-total"></dd></div>
+          </dl>
+          <a class="link-btn" id="co-edit" href="cart.html" data-i18n="editCart">Change cart</a>
+        </aside>
+      </div>
+
+      <!-- shown after the order is handed to WhatsApp -->
+      <div id="sent" class="sent" tabindex="-1" hidden>
+        <h2 data-i18n="sentTitle">Almost done</h2>
+        <ol>
+          <li data-i18n="step1">Press Send in WhatsApp. Your order reaches us only after that.</li>
+          <li data-i18n="step2">We reply with the total including delivery.</li>
+          <li data-i18n="step3">Pay that amount, then send us the payment screenshot.</li>
+        </ol>
+        <p><a id="wa-again" class="btn" target="_blank" rel="noopener" data-i18n="openWa">WhatsApp did not open? Tap here</a></p>
+
+        <div id="upi-box" class="upi">
+          <h3 data-i18n="upiTitle">Pay by UPI after we confirm</h3>
+          <img id="upi-qr" alt="UPI QR code" width="240" height="240">
+          <p><span data-i18n="upiName">Payee name</span>: <strong id="upi-name"></strong></p>
+          <p class="upi-id"><code id="upi-id"></code> <button type="button" class="btn btn-outline" id="copy-upi" data-i18n="copy">Copy</button></p>
+          <p id="copy-msg" role="status"></p>
+        </div>
+        <p id="bank-box" data-i18n="bankText">We will send our bank details on WhatsApp.</p>
+
+        <p class="actions">
+          <button type="button" class="btn btn-outline" id="done" data-i18n="doneBtn">I have sent the order</button>
+          <button type="button" class="link-btn" id="back" data-i18n="backEdit">Back to edit details</button>
+        </p>
+      </div>
+
+      <div id="thanks" class="center" hidden>
+        <h2 data-i18n="thanksTitle">Thank you!</h2>
+        <p data-i18n="thanksText">We will reply on WhatsApp.</p>
+        <a class="btn" href="shop.html" data-i18n="continueShopping">Continue shopping</a>
+      </div>
+    </section>
+  </main>
+  <script src="js/data/products.js"></script>
+  <script src="js/lang/en.js"></script>
+  <script src="js/lang/gu.js"></script>
+  <script src="js/i18n.js"></script>
+  <script src="js/cart.js"></script>
+  <script src="js/layout.js"></script>
+  <script src="js/main.js"></script>
+  <script src="js/payment.js"></script>
+  <script src="js/order-sheet.js"></script>
+  <script src="js/checkout.js"></script>
+</body>
+</html>
